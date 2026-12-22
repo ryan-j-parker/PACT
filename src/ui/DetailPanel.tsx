@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { MouseEvent, PointerEvent } from 'react'
 import type { Section } from '../data/sections'
 
 type DetailPanelProps = {
@@ -22,6 +23,13 @@ export function DetailPanel({ section, onClose }: DetailPanelProps) {
     return () => window.removeEventListener('keydown', onKey)
   }, [isOpen, onClose])
 
+  // handle the close button entirely here, and stop the event from reaching the 3D scene
+  const stop = (e: PointerEvent<HTMLButtonElement>) => e.stopPropagation()
+  const handleClose = (e: MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation()
+    onClose()
+  }
+
   return (
     <div className="detail-layer">
       <aside
@@ -33,7 +41,15 @@ export function DetailPanel({ section, onClose }: DetailPanelProps) {
       >
         {shown && (
           <>
-            <button className="detail-close" onClick={onClose} aria-label="Close">
+            <button
+              type="button"
+              className="detail-close"
+              aria-label="Close"
+              style={{ zIndex: 1 }}
+              onPointerDown={stop}
+              onPointerUp={stop}
+              onClick={handleClose}
+            >
               ×
             </button>
             <h2>{shown.title}</h2>

@@ -79,14 +79,16 @@ export function SectionSphere({ index, section, progress, hideCard, onSelect }: 
         />
       </mesh>
       {/*
-        portal into the pinned layer so cards stay on screen while the page scrolls;
-        pointerEvents="none" stops the hidden card's box from blocking clicks,
-        zIndexRange keeps cards below the detail panel
+        portal into the pinned layer so cards stay on screen while the page scrolls.
+        pointerEvents="none" (outer wrapper) and style pointerEvents "none" (drei's inner wrapper)
+        stop a hidden card's box from blocking clicks; the card re-enables clicks when open.
+        zIndexRange keeps cards below the detail panel.
       */}
       <Html
         position={[0, 0.85, 0]}
         portal={{ current: scroll.fixed }}
         pointerEvents="none"
+        style={{ pointerEvents: 'none' }}
         zIndexRange={[10, 0]}
       >
         <TitleCard

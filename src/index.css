@@ -59,9 +59,11 @@ body,
 
 /* ---------- floating title card ---------- */
 
-/* sits the card just above the sphere, centred horizontally */
+/* sits the card just above the sphere, centred horizontally;
+   ignores clicks so a hidden card's box never blocks anything */
 .card-anchor {
   transform: translate(-50%, calc(-100% - 12px));
+  pointer-events: none;
 }
 
 .card {
@@ -99,10 +101,11 @@ body,
 
 /* ---------- large side panel ---------- */
 
-/* full-screen layer that lets clicks pass through to the scene */
+/* full-screen layer above every title card; lets clicks pass through to the scene */
 .detail-layer {
   position: absolute;
   inset: 0;
+  z-index: 20;
   display: flex;
   align-items: center;       /* vertical centre */
   justify-content: flex-end; /* right side */
