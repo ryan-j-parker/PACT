@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { MouseEvent, PointerEvent } from 'react'
 import type { Section } from '../data/sections'
+import { RichText } from './RichText'
 
 type DetailPanelProps = {
   section: Section | null
@@ -52,10 +53,39 @@ export function DetailPanel({ section, onClose }: DetailPanelProps) {
             >
               ×
             </button>
+
             <h2>{shown.title}</h2>
+
+            {shown.greeting && (
+              <p>
+                <RichText text={shown.greeting} />
+              </p>
+            )}
+
             {shown.details.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
+              <p key={i}>
+                <RichText text={paragraph} />
+              </p>
             ))}
+
+            {shown.signoff && (
+              <footer style={{ marginTop: 32 }}>
+                <p style={{ marginBottom: 24 }}>{shown.signoff.closing}</p>
+                {shown.signoff.lines.map((line, i) => (
+                  <p
+                    key={i}
+                    style={{
+                      margin: 0,
+                      textAlign: 'right',
+                      opacity: i === 0 ? 1 : 0.7,
+                      fontWeight: i === 0 ? 600 : 400,
+                    }}
+                  >
+                    {line}
+                  </p>
+                ))}
+              </footer>
+            )}
           </>
         )}
       </aside>
