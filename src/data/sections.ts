@@ -47,7 +47,7 @@ export const SECTIONS: Section[] = [
       'Product: [onisland.io](https://onisland.io) went live, and the company built the report you are reading now, an annual report rendered in WebGL.',
       'Education & training: the Chairman passed the halfway point of his Master of Public Health, with completion projected between September 2027 and early 2028, subject to market conditions. He also completed a slate of professional training and certification through his government role.',
       'Research & development: PACT’s audio laboratory began production of ambient and dungeon synth recordings this year. Guidance for the coming fiscal year: at least twelve completed tracks by July 2027. Label name to be announced.',
-      'Key figures: Dobermans under management: 2 (Remington and Guinness). Felines: 1. Gym attendance: daily. Spearmint gum consumption: undisclosed, for competitive reasons.',
+      'Key figures: Dobermans under management: 2 (Remington and Guinness). Felines: 1 (Mouse). Gym attendance: daily. Spearmint gum consumption: undisclosed, for competitive reasons.',
     ],
   },
   {
